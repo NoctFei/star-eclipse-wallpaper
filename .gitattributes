@@ -1,0 +1,15 @@
+*.html text eol=crlf
+*.cs text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.config text eol=lf
+*.manifest text eol=lf
+*.txt text eol=lf
+*.dll binary
+*.exe binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary
+*.mp4 binary

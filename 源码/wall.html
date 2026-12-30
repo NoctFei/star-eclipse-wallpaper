@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>星蚀 · 深空之眼 · 长按瞳孔三秒，松手唤醒</title>
+<style>
+*{box-sizing:border-box;pointer-events:none;user-select:none}
+html,body{margin:0;background:#070002;overflow:hidden;touch-action:none;width:100%;height:100%;pointer-events:auto}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#dial{position:absolute;z-index:1;left:50%;top:5.6%;transform:translateX(-50%);text-align:center;color:#ffe6bf;text-shadow:0 1px 9px #090908,0 0 18px #ffc98277;font:4.9vh/1 Georgia,serif;letter-spacing:.055em}
+#date{display:flex;align-items:center;justify-content:center;gap:1.2vh;font:1.2vh/2.15 "Microsoft YaHei",sans-serif;letter-spacing:.22em;color:#ffefdb}
+#date:before,#date:after{content:"";height:1px;width:4vh;background:linear-gradient(to right,transparent,#edba6f)}
+#date:after{transform:scaleX(-1)}
+#whisper{position:absolute;z-index:2;bottom:5.9%;width:100%;text-align:center;letter-spacing:.28em;color:#ffe0cb;opacity:0;font:1.62vh/1.7 "Microsoft YaHei",sans-serif;text-shadow:0 0 10px #ca1805,0 0 24px #f42104}
+#palette{position:fixed;top:16px;right:16px;z-index:10;pointer-events:auto;opacity:.66;padding:5px;background:#10080bd9;border:1px solid #fdd8ca33;border-radius:15px;transition:opacity .25s;max-width:calc(100% - 32px)}
+#palette div{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;align-items:center}
+#palette div:last-child{grid-template-columns:repeat(6,1fr)}
+#palette div+div{border-top:1px solid #fdd8ca26;margin-top:3px;padding-top:3px}
+#palette:hover,#palette:focus-within{opacity:1}
+#palette button{pointer-events:auto;cursor:pointer;background:transparent;color:#ffece7;font:13px "Microsoft YaHei",sans-serif;padding:7px 9px;border-radius:11px;border:0;white-space:nowrap}
+#palette button[aria-pressed=true]{background:#ffffff2b;box-shadow:inset 0 0 0 1px #fff5}
+#palette button[data-mode]:before{content:"";display:inline-block;width:9px;height:9px;border:1px solid #fffd;vertical-align:0;margin-right:6px;border-radius:50%;background:var(--theme)}
+#palette button:hover{background:#ffffff29}
+html[data-theme="4"] #whisper,html[data-theme="6"] #whisper{color:#effaff;text-shadow:0 0 11px #073660,0 0 20px #449cdf}
+html[data-theme="5"] #whisper,html[data-theme="5"] #dial,html[data-theme="5"] #date{color:#6d253b;text-shadow:0 0 8px #ffe9d9}
+html[data-theme="7"] #whisper{color:#e1fff6;text-shadow:0 0 11px #08504a,0 0 20px #03d3ac}
+@media(max-width:440px){#palette{top:8px;right:8px;max-width:calc(100% - 16px)}#palette button{padding:6px 3px;font-size:12px}#palette div:last-child{grid-template-columns:repeat(3,1fr)}}
+</style>
+<div id="dial"><div id="hour"></div><div id="date"></div></div><div id="whisper"></div>
+<div id="palette" hidden>
+<div role="group" aria-label="切换配色">
+<button data-mode="0" style="--theme:#ff351c">赤红</button><button data-mode="1" style="--theme:#111018">地狱黑</button><button data-mode="2" style="--theme:#ff3386">芭比粉</button><button data-mode="3" style="--theme:#a21b23">绯红</button>
+<button data-mode="4" style="--theme:#1cbaf9">星海蓝</button><button data-mode="5" style="--theme:#ffb5c8">奶桃粉</button><button data-mode="6" style="--theme:#ecf6ff">月白</button><button data-mode="7" style="--theme:#06d8ae">翡翠青</button>
+</div>
+<div role="group" aria-label="切换形态"><button data-form="0">星翼</button><button data-form="1">天仪</button><button data-form="2">荆冠</button><button data-form="3">棱镜</button><button data-form="4">星盘</button><button id="replay">重播入场</button></div>
+</div>
+<script>THREEDATA</script><script>SCENEDATA</script>
+</html>

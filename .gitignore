@@ -1,0 +1,10 @@
+.data/
+.build/
+__pycache__/
+*.py[cod]
+*.tmp
+*.log
+Thumbs.db
+.DS_Store
+# 生成的演示视频体积较大，单独保留在本机。
+/*.mp4
